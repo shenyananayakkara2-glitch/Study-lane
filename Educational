@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productivity Hub</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f7fa;
+      color: #333;
+    }
+    header {
+      background: #4cafef;
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+      font-size: 1.5rem;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      padding: 1rem;
+    }
+    .card {
+      background: #fff;
+      padding: 1rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+    }
+    /* Tasks */
+    #taskList li {
+      display: flex;
+      justify-content: space-between;
+      margin: 0.5rem 0;
+    }
+    #taskList li.completed {
+      text-decoration: line-through;
+      color: gray;
+    }
+    /* Pomodoro */
+    #timer {
+      font-size: 2rem;
+      text-align: center;
+      margin: 1rem 0;
+    }
+    button {
+      background: #4cafef;
+      border: none;
+      color: white;
+      padding: 0.5rem 1rem;
+      margin: 0.2rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    textarea {
+      width: 100%;
+      height: 100px;
+      border-radius: 0.5rem;
+      border: 1px solid #ccc;
+      padding: 0.5rem;
+      resize: none;
+    }
+    .quote {
+      font-style: italic;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>🌟 Productivity Hub 🌟</header>  <div class="container">
+    <!-- Daily Planner -->
+    <div class="card">
+      <h2>✅ Daily Planner</h2>
+      <input type="text" id="taskInput" placeholder="Enter a task" />
+      <button onclick="addTask()">Add</button>
+      <ul id="taskList"></ul>
+    </div><!-- Pomodoro Timer -->
+<div class="card">
+  <h2>⏳ Pomodoro Timer</h2>
+  <div id="timer">25:00</div>
+  <button onclick="startTimer()">Start</button>
+  <button onclick="resetTimer()">Reset</button>
+</div>
+
+<!-- Study Tracker -->
+<div class="card">
+  <h2>📚 Study Tracker</h2>
+  <input type="number" id="hours" placeholder="Hours studied" />
+  <button onclick="addStudy()">Add</button>
+  <ul id="studyList"></ul>
+</div>
+
+<!-- Notes Section -->
+<div class="card">
+  <h2>📝 Notes</h2>
+  <textarea id="notes" placeholder="Write your notes here..."></textarea>
+  <button onclick="saveNotes()">Save</button>
+</div>
+
+<!-- Motivation -->
+<div class="card">
+  <h2>🌟 Motivation Corner</h2>
+  <p class="quote" id="quote"></p>
+</div>
+
+  </div>  <script>
+    // Task Manager
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      if (input.value.trim() === "") return;
+      const li = document.createElement("li");
+      li.innerHTML = `${input.value} <button onclick="this.parentElement.remove()">❌</button>`;
+      li.addEventListener("click", () => li.classList.toggle("completed"));
+      document.getElementById("taskList").appendChild(li);
+      input.value = "";
+    }
+
+    // Pomodoro Timer
+    let time = 25 * 60;
+    let timerInterval;
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        const minutes = Math.floor(time / 60);
+        const seconds = time % 60;
+        document.getElementById("timer").textContent =
+          `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+        time--;
+        if (time < 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          alert("Time's up! Take a break ✨");
+          time = 25 * 60;
+        }
+      }, 1000);
+    }
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      time = 25 * 60;
+      document.getElementById("timer").textContent = "25:00";
+    }
+
+    // Study Tracker
+    function addStudy() {
+      const input = document.getElementById("hours");
+      if (!input.value) return;
+      const li = document.createElement("li");
+      li.textContent = `${input.value} hours studied`;
+      document.getElementById("studyList").appendChild(li);
+      input.value = "";
+    }
+
+    // Notes Section
+    function saveNotes() {
+      const notes = document.getElementById("notes").value;
+      localStorage.setItem("notes", notes);
+      alert("Notes saved!");
+    }
+    window.onload = () => {
+      document.getElementById("notes").value = localStorage.getItem("notes") || "";
+    };
+
+    // Motivation Quotes
+    const quotes = [
+      "Push yourself, because no one else is going to do it for you.",
+      "Dream big. Start small. Act now.",
+      "Consistency is the key to success.",
+      "Don’t stop until you’re proud.",
+      "Discipline is choosing between what you want now and what you want most."
+    ];
+    document.getElementById("quote").textContent =
+      quotes[Math.floor(Math.random() * quotes.length)];
+  </script></body>
+</html>
